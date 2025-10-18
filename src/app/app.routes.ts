@@ -1,3 +1,7 @@
 import { Routes } from '@angular/router';
 
-export const routes: Routes = [];
+import { Registro } from './pages/registro/registro'; 
+
+export const routes: Routes = [
+  { path: 'registro', component:  Registro } 
+];

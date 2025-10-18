@@ -1,0 +1,100 @@
+<form class="registro-container" [formGroup]="registroForm" (ngSubmit)="onSubmit()">
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Nombre de Usuario</mat-label>
+    <input matInput id="username" type="text" formControlName="username">
+    
+    @if (username?.invalid && (username?.dirty || username?.touched)) {
+      <mat-error>
+        @if (username?.hasError('required')) {
+          El nombre es requerido.
+        }
+        @if (username?.hasError('minlength')) {
+          Debe tener al menos 2 caracteres.
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Correo Electrónico</mat-label>
+    <input matInput id="email" type="email" placeholder="pat@example.com" formControlName="email">
+    @if (email?.invalid && (email?.dirty || email?.touched)) {
+      <mat-error>
+        @if (email?.hasError('required')) {
+          El correo es requerido.
+        }
+        @if (email?.hasError('email')) {
+          El formato del correo no es válido.
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Edad</mat-label>
+    <input matInput id="age" type="number" formControlName="age">
+    @if (age?.invalid && (age?.dirty || age?.touched)) {
+      <mat-error>
+        @if (age?.hasError('required')) {
+          La edad es requerida.
+        }
+        @if (age?.hasError('min')) {
+          La edad debe de ser mayor de 18 años.
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Contraseña</mat-label>
+    <input matInput id="password" type="password" formControlName="password">
+    @if (password?.invalid && (password?.dirty || password?.touched)) {
+      <mat-error>
+        @if (password?.hasError('required')) {
+          La contraseña es requerida.
+        }
+        @if (password?.hasError('minlength')) {
+          Debe tener al menos 8 caracteres.
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" class="full-width">
+    <mat-label>Confirmar Contraseña</mat-label>
+    <input matInput id="confirmPassword" type="password" formControlName="confirmPassword">
+    @if (confirmPassword?.invalid && (confirmPassword?.dirty || confirmPassword?.touched)) {
+      <mat-error>
+        @if (confirmPassword?.hasError('required')) {
+          Confirmar la contraseña es requerido.
+        }
+      </mat-error>
+    }
+  </mat-form-field>
+
+  @if (registroForm.hasError('mismatch') && (confirmPassword?.dirty || confirmPassword?.touched)) {
+    <div class="errors group-error">
+      <small>Las contraseñas no coinciden.</small>
+    </div>
+  }
+
+
+  <div class="checkbox-container">
+    <mat-checkbox id="terms" formControlName="terms" color="primary">
+      Acepto los términos y condiciones
+    </mat-checkbox>
+    @if (terms?.invalid && (terms?.dirty || terms?.touched)) {
+      <div class="errors checkbox-error">
+        <small>Debes aceptar los términos y condiciones.</small>
+      </div>
+    }
+  </div>
+
+  <hr>
+
+  <button type="submit" mat-raised-button color="primary" [disabled]="registroForm.invalid">
+    Registrar
+  </button>
+
+</form>

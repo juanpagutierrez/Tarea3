@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { Registro } from "./pages/registro/registro";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [Registro],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
